@@ -1,50 +1,50 @@
 /* ==========================================================================
    D.E.D — Dallas–Fort Worth Environmental Dashboard
-   Daylight-First Architectural Civic Telemetry (Light & Matte Graphite Themes)
+   North Texas Atmospheric Field Atlas (Prairie Sage + Topographic Craft)
    ========================================================================== */
 
 :root {
-  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Chivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* EPA AQI Semantic Palette */
-  --aqi-good: #059669;
-  --aqi-moderate: #d97706;
-  --aqi-usg: #ea580c;
-  --aqi-unhealthy: #dc2626;
-  --aqi-very-unhealthy: #9333ea;
-  --aqi-hazardous: #991b1b;
+  --aqi-good: #15803d;
+  --aqi-moderate: #c57b20;
+  --aqi-usg: #d95d1e;
+  --aqi-unhealthy: #c81e1e;
+  --aqi-very-unhealthy: #7e22ce;
+  --aqi-hazardous: #881337;
 
-  /* Daylight Civic Palette (Default) */
-  --bg: #f5f6f8;
-  --bg-subtle: #ebedf1;
-  --surface: #ffffff;
-  --surface-hover: #f8f9fb;
-  --border: #dfe3ea;
-  --border-strong: #c5ccd6;
-  --text: #111827;
-  --text-muted: #4b5563;
-  --text-dim: #6b7280;
-  --accent: #0f52ba;
-  --accent-soft: #e8f0fc;
-  --shadow: none;
-  --radius: 8px;
+  /* North Texas Field Atlas Palette (Default) */
+  --bg: #f1f4ef;
+  --bg-subtle: #e5ebe2;
+  --surface: #fcfdfb;
+  --surface-hover: #f5f8f3;
+  --border: #d5dfd1;
+  --border-strong: #b6c6b1;
+  --text: #15211c;
+  --text-muted: #46574f;
+  --text-dim: #687a71;
+  --accent: #1a5b50;
+  --accent-soft: #e0f0ec;
+  --shadow: 0 2px 10px rgba(21, 33, 28, 0.04);
+  --radius: 10px;
   --radius-sm: 6px;
 }
 
 [data-theme="dark"] {
-  --bg: #111317;
-  --bg-subtle: #181b21;
-  --surface: #171a20;
-  --surface-hover: #1f242c;
-  --border: #272c36;
-  --border-strong: #373e4c;
-  --text: #f3f4f6;
-  --text-muted: #9ca3af;
-  --text-dim: #6b7280;
-  --accent: #60a5fa;
-  --accent-soft: rgba(96, 165, 250, 0.14);
+  --bg: #111614;
+  --bg-subtle: #18201d;
+  --surface: #161d1a;
+  --surface-hover: #1e2824;
+  --border: #27342f;
+  --border-strong: #374841;
+  --text: #edf3ef;
+  --text-muted: #9eb0a7;
+  --text-dim: #6d8076;
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.14);
   --shadow: none;
 }
 
@@ -70,7 +70,7 @@ html, body {
 
 h1, h2, h3, .station-name, .brand-title {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .mono {
@@ -89,19 +89,21 @@ h1, h2, h3, .station-name, .brand-title {
   border: 0;
 }
 
-/* Solid Architectural Top Navigation */
+/* Topographic Atmospheric Header */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+  background-image: radial-gradient(circle at 12% 50%, var(--accent-soft) 0%, transparent 42%),
+    repeating-radial-gradient(circle at 92% 10%, transparent 0, transparent 22px, rgba(26, 91, 80, 0.055) 22px, rgba(26, 91, 80, 0.055) 23px);
+  border-bottom: 1px solid var(--border-strong);
 }
 
 .topbar-inner {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 13px 24px;
+  padding: 14px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -118,9 +120,9 @@ h1, h2, h3, .station-name, .brand-title {
 .brand-mark {
   width: 38px;
   height: 38px;
-  border-radius: 8px;
-  background: var(--text);
-  color: var(--surface);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
   display: grid;
   place-items: center;
   flex-shrink: 0;
