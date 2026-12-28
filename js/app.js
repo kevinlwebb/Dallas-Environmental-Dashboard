@@ -42,7 +42,7 @@ function getActiveStation() {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('ded-theme') || 'dark';
+  const saved = localStorage.getItem('ded-theme') || 'light';
   document.documentElement.setAttribute('data-theme', saved);
 }
 
