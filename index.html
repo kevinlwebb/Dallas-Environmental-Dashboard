@@ -1,235 +1,320 @@
 <!doctype html>
-<html class="no-js" lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <title>DED</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" type="image/png" href="assets/images/icon/favicon.ico">
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/css/font-awesome.min.css">
-    <link rel="stylesheet" href="assets/css/themify-icons.css">
-    <link rel="stylesheet" href="assets/css/metisMenu.css">
-    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
-    <link rel="stylesheet" href="assets/css/slicknav.min.css">
-    <!-- amchart css -->
-    <link rel="stylesheet" href="https://www.amcharts.com/lib/3/plugins/export/export.css" type="text/css" media="all" />
-    <!-- others css -->
-    <link rel="stylesheet" href="assets/css/typography.css">
-    <link rel="stylesheet" href="assets/css/default-css.css">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <!-- modernizr css -->
-    <script src="assets/js/vendor/modernizr-2.8.3.min.js"></script>
-	    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.4.0/dist/leaflet.css" integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA==" crossorigin=""/>
-    <script src="https://unpkg.com/leaflet@1.4.0/dist/leaflet.js" integrity="sha512-QVftwZFqvtRNi0ZyCtsznlKSWOStnDORoefr1enyq5mVL4tmKB3S/EnC3rRJcxCPavG10IcrVGSmPh6Qw5lwrg==" crossorigin=""></script>
-    <script src='//api.tiles.mapbox.com/mapbox.js/plugins/leaflet-omnivore/v0.3.1/leaflet-omnivore.min.js'></script>
-	<script src='https://api.mapbox.com/mapbox.js/plugins/leaflet-omnivore/v0.2.0/leaflet-omnivore.min.js'></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D.E.D — Dallas–Fort Worth Environmental Dashboard</title>
+  <meta name="description" content="Live Air Quality Index (AQI), pollutant telemetry, interactive mapping, and 12-month seasonal AQI predictions for Denton, Dallas, Fort Worth, and the DFW Metroplex.">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet 1.9.4 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-    <!--[if lt IE 8]>
-            <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
-        <![endif]-->
-    <!-- preloader area start -->
-    <div id="preloader">
-        <div class="loader"></div>
-    </div>
-    <!-- preloader area end -->
-    <!-- page container area start -->
-    <div class="page-container">
-        <!-- sidebar menu area start -->
-        <div class="sidebar-menu">
-            <div class="sidebar-header">
-                <div class="logo">
-                    <a href="index.html"><img src="assets/images/icon/logo.png" alt="logo"></a>
-                </div>
-            </div>
-            <div class="main-menu">
-                <div class="menu-inner">
-                    <nav>
-                        <ul class="metismenu" id="menu">
-                            <li class="active">
-                                <a href="javascript:void(0)" aria-expanded="true"><i class="ti-dashboard"></i><span>dashboard</span></a>
-                                <ul class="collapse">
-                                    <li class="active"><a href="">ICO dashboard</a></li>
-                                    <li><a href="">Ecommerce dashboard</a></li>
-                                    <li><a href="">SEO dashboard</a></li>
-                                </ul>
-                            </li>
-
-                        </ul>
-                    </nav>
-                </div>
-            </div>
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            <path d="M12 12v6"/>
+            <path d="M9 15h6"/>
+          </svg>
         </div>
-        <!-- sidebar menu area end -->
-        <!-- main content area start -->
-        <div class="main-content">
-            <!-- header area start -->
-            <div class="header-area">
-                <div class="row align-items-center">
-                    <!-- nav and search button -->
-                    <div class="col-md-6 col-sm-8 clearfix">
-                        <div class="nav-btn pull-left">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                        <div class="search-box pull-left">
-                            <form action="#">
-                                <input type="text" name="search" placeholder="Search..." required>
-                                <i class="ti-search"></i>
-                            </form>
-                        </div>
-                    </div>
-                    <!-- profile info & task notification -->
-                    <div class="col-md-6 col-sm-4 clearfix">
-                        <ul class="notification-area pull-right">
-
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- header area end -->
-            <!-- page title area start -->
-            <div class="page-title-area">
-                <div class="row align-items-center">
-                    <div class="col-sm-6">
-                        <div class="breadcrumbs-area clearfix">
-                            <h4 class="page-title pull-left">D.E.D</h4>
-                            <ul class="breadcrumbs pull-left">
-                                <li><a href="index.html">Home</a></li>
-                                <li><span>Dashboard</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- page title area end -->
-            <div class="main-content-inner">
-<br>
-                <!-- overview area start -->
-                <div class="row">
-                    <div class="col-xl-7 col-lg-3">
-                        <div class="card" >
-                            <div class="card-body" >
-            								<div id="mapid" style="margin: auto; width: 600px; height: 240px; z-index:0;"></div>
-            								<script>
-                            	var mymap = L.map('mapid').setView([33.214840, -97.133064], 9);
-
-                            	var greenIcon = L.icon({
-                                iconUrl: 'skull.png',
-
-                                iconSize:     [20, 20], // size of the icon
-                                popupAnchor:  [0, -10] // point from which the popup should open relative to the iconAnchor
-                            });
-
-                            	omnivore.kml('./airnow_today.kml').addTo(mymap);
-                            	// omnivore.csv('./daily_dallas_aqi_2018.csv').addTo(map);
-                            	L.tileLayer('https://api.tiles.mapbox.com/v4/{id}/{z}/{x}/{y}.png?access_token=pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4NXVycTA2emYycXBndHRqcmZ3N3gifQ.rJcFIG214AriISLbB6B5aw', {
-                            		maxZoom: 18,
-                            		id: 'mapbox.streets'
-                            	}).addTo(mymap);
-                            	L.marker([33.214840, -97.133064], {icon: greenIcon}).addTo(mymap)
-                            		.bindPopup("<b>Denton, TX</b><br />Dangerously High").openPopup();
-                            	L.circle([33.214840, -97.133064], 5000, {
-                            		color: 'red',
-                            		fillColor: '#f03',
-                            		fillOpacity: 0.5
-                            	}).addTo(mymap).bindPopup("I am a circle.");
-                            	// L.polygon([
-                            	// 	[51.509, -0.08],
-                            	// 	[51.503, -0.06],
-                            	// 	[51.51, -0.047]
-                            	// ]).addTo(mymap).bindPopup("I am a polygon.");
-
-                            	var popup = L.popup();
-                            	</script>
-                            </div>
-                        </div>
-                    </div>
-
-
-                <!-- table primary start -->
-                <div class="col-lg-4">
-                    <div class="card">
-                        <div class="card-body">
-                            <h4 class="header-title">DENTON</h4>
-                            <div class="single-table">
-                                <div class="table-responsive">
-                                    <table class="table text-center">
-                                        <thead class="text-uppercase bg-primary">
-                                            <tr class="text-white">
-                                                <th scope="col">DATA</th>
-                                                <th scope="col">VALUE</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <th scope="row">AQI</th>
-                                                <td>135</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">O<sub>3</sub></th>
-                                                <td>44</td>
-                                            </tr>
-                                            <tr>
-                                                <th scope="row">PM<sub>2.5</sub></th>
-                                                <td>55</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- table primary end -->
-
-                <!-- overview area end -->
-
-            </div>
+        <div>
+          <h1 class="brand-title">D.E.D <span class="brand-subtitle">Dallas–Fort Worth Environmental Dashboard</span></h1>
+          <div class="live-status" id="liveStatus">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Connecting to live DFW telemetry…</span>
+          </div>
         </div>
-        <!-- main content area end -->
-        <!-- footer area start-->
-        <footer>
-            <div class="footer-area">
-                </div>
-        </footer>
-        <!-- footer area end-->
+      </div>
+
+      <div class="topbar-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="search" id="stationSearch" placeholder="Search DFW station…" aria-label="Search DFW stations">
+        </div>
+
+        <button class="btn btn-ghost" id="refreshBtn" title="Refresh live readings" aria-label="Refresh live readings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+          <span class="btn-label">Refresh</span>
+        </button>
+
+        <button class="btn btn-ghost" id="exportCsvBtn" title="Export current DFW readings & forecast to CSV">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="btn-label">Export CSV</span>
+        </button>
+
+        <button class="btn btn-icon" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle light or dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
     </div>
-    <!-- page container area end -->
+  </header>
 
-    <!-- jquery latest version -->
-    <script src="assets/js/vendor/jquery-2.2.4.min.js"></script>
-    <!-- bootstrap 4 js -->
-    <script src="assets/js/popper.min.js"></script>
-    <script src="assets/js/bootstrap.min.js"></script>
-    <script src="assets/js/owl.carousel.min.js"></script>
-    <script src="assets/js/metisMenu.min.js"></script>
-    <script src="assets/js/jquery.slimscroll.min.js"></script>
-    <script src="assets/js/jquery.slicknav.min.js"></script>
+  <main class="container">
+    <!-- NWS Advisory Banner -->
+    <section class="alert-banner" id="alertBanner" aria-live="polite">
+      <div class="alert-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="alert-body" id="alertText">Checking National Weather Service advisories for North Texas…</div>
+    </section>
 
-    <!-- start chart js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.min.js"></script>
-    <!-- start highcharts js -->
-    <script src="https://code.highcharts.com/highcharts.js"></script>
-    <!-- start zingchart js -->
-    <script src="https://cdn.zingchart.com/zingchart.min.js"></script>
-    <script>
-    zingchart.MODULESDIR = "https://cdn.zingchart.com/modules/";
-    ZC.LICENSE = ["569d52cefae586f634c54f86dc99e6a9", "ee6b7db5b51705a13dc2339db3edaf6d"];
-    </script>
-    <!-- all line chart activation -->
-    <script src="assets/js/line-chart.js"></script>
-    <!-- all pie chart -->
-    <script src="assets/js/pie-chart.js"></script>
-    <!-- others plugins -->
-    <script src="assets/js/plugins.js"></script>
-    <script src="assets/js/scripts.js"></script>
+    <!-- DFW Station Quick Selector Strip -->
+    <section class="station-strip" id="stationStrip" aria-label="Select DFW monitoring station">
+      <!-- Populated dynamically -->
+    </section>
 
+    <!-- Hero Grid: Active Station AQI Overview + Interactive Map -->
+    <section class="hero-grid">
+      <!-- Active Station AQI Hero Card -->
+      <article class="card hero-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow" id="stationCounty">Denton County, TX</span>
+            <h2 class="station-name" id="stationName">Denton</h2>
+          </div>
+          <span class="aqi-pill" id="stationBadge">Loading…</span>
+        </div>
+
+        <div class="aqi-gauge-wrap">
+          <div class="aqi-ring" id="aqiRing">
+            <div class="aqi-ring-inner">
+              <span class="aqi-value mono" id="aqiValue">--</span>
+              <span class="aqi-label">US AQI</span>
+            </div>
+          </div>
+          <div class="aqi-meta">
+            <div class="meta-row">
+              <span class="meta-label">Primary Driver</span>
+              <span class="meta-val" id="primaryDriver">--</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">24h Forecast Peak</span>
+              <span class="meta-val mono" id="peak24h">--</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Coordinates</span>
+              <span class="meta-val mono" id="stationCoords">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Weather Telemetry Strip -->
+        <div class="weather-strip">
+          <div class="weather-item">
+            <span class="w-label">Temp</span>
+            <span class="w-val mono" id="weatherTemp">--°F</span>
+          </div>
+          <div class="weather-item">
+            <span class="w-label">Humidity</span>
+            <span class="w-val mono" id="weatherHumidity">--%</span>
+          </div>
+          <div class="weather-item">
+            <span class="w-label">Wind</span>
+            <span class="w-val mono" id="weatherWind">-- mph</span>
+          </div>
+          <div class="weather-item">
+            <span class="w-label">UV Index</span>
+            <span class="w-val mono" id="weatherUv">--</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Health Guidance -->
+        <div class="health-box" id="healthBox">
+          <div class="health-title">EPA Health Guidance</div>
+          <p class="health-desc" id="healthDesc">Loading local health recommendations…</p>
+        </div>
+      </article>
+
+      <!-- Interactive DFW Leaflet Map Card -->
+      <article class="card map-card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Spatial Telemetry</span>
+            <h2 class="card-title">DFW Metroplex Air Quality Map</h2>
+          </div>
+          <div class="map-controls">
+            <label class="toggle-chip" title="Overlay historical 2019 AirNow KML placemarks from original DFW Open Data Day dataset">
+              <input type="checkbox" id="kmlToggle">
+              <span>2019 AirNow KML</span>
+            </label>
+            <button class="btn btn-sm btn-ghost" id="resetMapBtn" title="Re-center map on DFW Metroplex">Center DFW</button>
+          </div>
+        </div>
+        <div id="dfwMap" class="map-container" role="region" aria-label="Interactive Dallas-Fort Worth air quality map"></div>
+        <div class="map-legend">
+          <span class="legend-title">EPA AQI Scale:</span>
+          <span class="legend-item"><i style="background:var(--aqi-good)"></i>0–50 Good</span>
+          <span class="legend-item"><i style="background:var(--aqi-moderate)"></i>51–100 Moderate</span>
+          <span class="legend-item"><i style="background:var(--aqi-usg)"></i>101–150 Sensitive</span>
+          <span class="legend-item"><i style="background:var(--aqi-unhealthy)"></i>151–200 Unhealthy</span>
+          <span class="legend-item"><i style="background:var(--aqi-very-unhealthy)"></i>201+ Very Unhealthy</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Pollutant Breakdown Grid -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Atmospheric Composition</span>
+          <h2 class="section-title">Pollutant Breakdown — <span id="pollutantCityLabel">Denton</span></h2>
+        </div>
+        <span class="section-note">Live surface concentrations vs. EPA / WHO reference thresholds</span>
+      </div>
+      <div class="pollutant-grid" id="pollutantGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Charts Row: 5-Day Hourly Forecast + 12-Month AQI Predictions -->
+    <section class="charts-grid">
+      <!-- 5-Day Live Forecast -->
+      <article class="card chart-card">
+        <div class="card-header chart-header">
+          <div>
+            <span class="eyebrow">Live Meteorological Model</span>
+            <h2 class="card-title">5-Day Hourly Forecast</h2>
+          </div>
+          <div class="tab-group" id="forecastMetricTabs" role="tablist" aria-label="Forecast metric">
+            <button class="tab-btn active" data-metric="us_aqi" role="tab" aria-selected="true">US AQI</button>
+            <button class="tab-btn" data-metric="pm2_5" role="tab" aria-selected="false">PM₂.₅</button>
+            <button class="tab-btn" data-metric="ozone" role="tab" aria-selected="false">O₃</button>
+            <button class="tab-btn" data-metric="pm10" role="tab" aria-selected="false">PM₁₀</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="hourlyForecastChart"></canvas>
+        </div>
+        <div class="daily-peaks" id="dailyPeaks">
+          <!-- 5-day summary pills -->
+        </div>
+      </article>
+
+      <!-- 12-Month Seasonal AQI Prediction Model -->
+      <article class="card chart-card">
+        <div class="card-header chart-header">
+          <div>
+            <span class="eyebrow">Seasonal Statistical Projection</span>
+            <h2 class="card-title">12-Month AQI Forecast Model</h2>
+          </div>
+          <div class="scenario-wrap">
+            <label for="scenarioSelect" class="sr-only">Forecast Scenario</label>
+            <select id="scenarioSelect" class="select-input">
+              <option value="baseline">Baseline (Historical Trend)</option>
+              <option value="heatwave">Hot Summer / High Ozone (+18%)</option>
+              <option value="wildfire">Regional Smoke Event (+28%)</option>
+              <option value="clean">Clean Transit Adoption (−15%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="monthlyPredictionChart"></canvas>
+        </div>
+        <div class="model-footer">
+          <div class="model-stat">
+            <span class="ms-label">Predicted Annual Avg</span>
+            <span class="ms-val mono" id="predAnnualAvg">--</span>
+          </div>
+          <div class="model-stat">
+            <span class="ms-label">Peak Ozone Window</span>
+            <span class="ms-val" id="predPeakMonth">Jul – Aug</span>
+          </div>
+          <div class="model-stat">
+            <span class="ms-label">Confidence Band</span>
+            <span class="ms-val mono">95% CI</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- DFW Metroplex Comparison Table -->
+    <section class="section">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Regional Overview</span>
+            <h2 class="card-title">DFW Metroplex Station Comparison</h2>
+          </div>
+          <span class="section-note">Click any column to sort · Click a row to inspect</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="comparisonTable">
+            <thead>
+              <tr>
+                <th data-sort="name">Station</th>
+                <th data-sort="aqi" class="num">US AQI</th>
+                <th>Category</th>
+                <th data-sort="pm2_5" class="num">PM₂.₅ <span class="unit-keep">(µg/m³)</span></th>
+                <th data-sort="ozone" class="num">O₃ <span class="unit-keep">(µg/m³)</span></th>
+                <th data-sort="pm10" class="num">PM₁₀ <span class="unit-keep">(µg/m³)</span></th>
+                <th data-sort="no2" class="num">NO₂ <span class="unit-keep">(µg/m³)</span></th>
+                <th data-sort="temp" class="num">Temp</th>
+                <th data-sort="wind" class="num">Wind</th>
+                <th data-sort="peak24h" class="num">24h Peak</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonBody">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Dallas–Fort Worth Environmental Dashboard (D.E.D)</strong> · Originally created for DFW Open Data Day
+      </div>
+      <div class="footer-links">
+        <span>Data: <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo Air Quality</a> &amp; <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener">NWS API</a></span>
+        <span>·</span>
+        <span>Map: <a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet</a> &amp; <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- App ES Module -->
+  <script type="module" src="js/app.js"></script>
 </body>
 
 </html>
